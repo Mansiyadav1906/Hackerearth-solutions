@@ -1,0 +1,48 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int T;
+    scanf("%d", &T);
+
+    while (T--) {
+        int N;
+        scanf("%d", &N);
+
+        long long *A = (long long*)malloc(N * sizeof(long long));
+        long long sum = 0;
+
+        for (int i = 0; i < N; i++) {
+            scanf("%lld", &A[i]);
+            sum += A[i];
+        }
+
+       
+        if (sum % (N - 1) != 0) {
+            printf("-1\n");
+            free(A);
+            continue;
+        }
+
+        long long K = sum / (N - 1);
+        int possible = 1; // assume possible until proven otherwise
+
+        // Each A[i] must be <= K
+        for (int i = 0; i < N; i++) {
+            if (A[i] > K) {
+                possible = 0;
+                break;
+            }
+        }
+
+        if (!possible) {
+            printf("-1\n");
+        } else {
+            printf("%lld\n", K);
+        }
+
+        free(A);
+    }
+
+    return 0;
+}
